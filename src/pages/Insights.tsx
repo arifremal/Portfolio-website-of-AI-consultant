@@ -7,10 +7,9 @@ import { insights } from "@/data/insights";
 const Insights = () => (
   <Layout>
     <Seo
-      title="Insights"
-      description="Perspectives on private AI, industry intelligence, intelligent operations and the architecture of modern leadership."
+      title="Insights | Ali Shahroz | Private AI & Enterprise Leadership"
+      description="Perspectives on private AI, industry intelligence, intelligent operations and the architecture of modern leadership from Ali Shahroz."
       path="/insights"
-      noindex
     />
     <section className="container-x pt-20 md:pt-28 pb-20">
       <p className="eyebrow reveal">Insights</p>

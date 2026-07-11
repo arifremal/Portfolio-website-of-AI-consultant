@@ -14,7 +14,7 @@ const collageImages = [
   },
   {
     src: images.visionGallery.teamGathering,
-    alt: "Global AI Group team gathering",
+    alt: "Global AI Group leadership team celebrating together at a professional event",
     objectPosition: "object-top",
     featured: true,
   },

@@ -32,11 +32,10 @@ const InsightDetail = () => {
   return (
     <Layout>
       <Seo
-        title={insight.title}
-        description={insight.kicker}
+        title={`${insight.title} | Ali Shahroz Insights`}
+        description={`${insight.kicker} ${insight.paragraphs[0].slice(0, 120)}`.trim()}
         path={`/insights/${insight.slug}`}
         image={insight.image}
-        noindex
       />
       <article>
         <div className="container-x pt-20 md:pt-28 pb-12">

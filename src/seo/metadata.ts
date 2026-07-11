@@ -10,7 +10,14 @@ export const defaultSeo = {
   twitterSite: "@GlobalAIGroup",
 } as const;
 
-export const prerenderRoutes = ["/", "/vision", "/johanna", "/global-reach", "/contact"] as const;
+export const prerenderRoutes = [
+  "/",
+  "/vision",
+  "/johanna",
+  "/global-reach",
+  "/insights",
+  "/contact",
+] as const;
 
 export const sitemapRoutes = [...prerenderRoutes] as const;
 
@@ -32,7 +39,12 @@ export const pageSeo: Record<string, { title: string; description: string }> = {
   "/global-reach": {
     title: "Global Reach | Ali Shahroz | Global AI Group Offices",
     description:
-      "Global AI Group offices across Australia, Saudi Arabia, the United Kingdom and the United States — enterprise AI strategy with international reach.",
+      "Explore Ali Shahroz's global reach through enterprise AI strategy, private intelligence, digital platforms and intelligent operations for international business growth.",
+  },
+  "/insights": {
+    title: "Insights | Ali Shahroz | Private AI & Enterprise Leadership",
+    description:
+      "Perspectives on private AI, industry intelligence, intelligent operations and the architecture of modern leadership from Ali Shahroz.",
   },
   "/contact": {
     title: "Contact Ali Shahroz | Enterprise AI Strategy Consultation",
