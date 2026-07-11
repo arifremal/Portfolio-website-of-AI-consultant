@@ -1,0 +1,345 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ali Shahroz — Private Intelligence. Global Growth.
+   Dark executive editorial design system. All colors are HSL. */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 222 20% 6%;            /* near black / deep charcoal */
+    --surface: 222 18% 9%;
+    --surface-elev: 222 16% 12%;
+    --foreground: 40 30% 96%;            /* soft warm white */
+    --muted: 222 12% 16%;
+    --muted-foreground: 220 10% 65%;
+
+    --card: 222 18% 9%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 222 20% 8%;
+    --popover-foreground: 40 30% 96%;
+
+    /* Accents */
+    --primary: 210 100% 62%;             /* electric blue */
+    --primary-foreground: 222 30% 8%;
+    --primary-glow: 205 100% 70%;
+
+    --gold: 38 65% 62%;                  /* refined warm gold */
+    --gold-foreground: 222 30% 8%;
+
+    --secondary: 222 16% 14%;
+    --secondary-foreground: 40 25% 92%;
+
+    --accent: 210 100% 62%;
+    --accent-foreground: 222 30% 8%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 40 30% 96%;
+
+    --border: 220 12% 18%;
+    --hairline: 220 14% 22%;
+    --input: 222 16% 14%;
+    --ring: 210 100% 62%;
+
+    --radius: 0.25rem;
+    --radius-card: 20px;
+    --radius-control: 14px;
+
+    /* Gradients & shadows */
+    --gradient-aurora: radial-gradient(60% 60% at 50% 40%, hsl(210 100% 55% / 0.28), transparent 70%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 65% 62% / 0.15), transparent 60%);
+    --gradient-panel: linear-gradient(180deg, hsl(222 18% 11% / 0.9), hsl(222 22% 7% / 0.9));
+    --shadow-elegant: 0 30px 80px -30px hsl(210 100% 50% / 0.25);
+    --shadow-glass: 0 1px 0 hsl(40 30% 96% / 0.06) inset, 0 30px 60px -30px hsl(0 0% 0% / 0.6);
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Times New Roman', Times, serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .scroll-reveal,
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+@layer components {
+  .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+
+  .container-x { @apply mx-auto w-full max-w-[1280px] px-6 md:px-10; }
+
+  .section-pad { @apply py-24 md:py-32; }
+  .section-pad-lg { @apply py-28 md:py-36; }
+
+  .split-section {
+    @apply grid gap-10 md:gap-12 lg:grid-cols-2 lg:items-center;
+  }
+
+  .content-stack {
+    @apply space-y-6 md:space-y-8;
+  }
+
+  .hairline { border-color: hsl(var(--hairline)); }
+
+  .glass-panel {
+    background: var(--gradient-panel);
+    border: 1px solid hsl(var(--hairline));
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-card);
+  }
+
+  .image-frame {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
+
+  .image-frame > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground;
+    border-color: hsl(var(--hairline));
+    background: hsl(var(--surface) / 0.6);
+  }
+
+  .eyebrow {
+    @apply text-[11px] md:text-xs uppercase tracking-[0.32em] text-muted-foreground;
+  }
+
+  .display-1 {
+    @apply font-display text-[44px] leading-[1.02] md:text-[84px] md:leading-[0.98] text-foreground;
+  }
+  .display-2 {
+    @apply font-display text-[34px] leading-[1.05] md:text-[60px] md:leading-[1.02] text-foreground;
+  }
+
+  .btn-magnetic {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm tracking-wide transition-all duration-200 ease-out;
+    min-height: 44px;
+    border-radius: var(--radius-card);
+    will-change: transform;
+  }
+  .btn-primary {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    border: 1px solid hsl(var(--foreground));
+  }
+  .btn-primary:hover { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); transform: translateY(-1px); box-shadow: var(--shadow-elegant); }
+  .btn-ghost {
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--hairline));
+    background: transparent;
+  }
+  .btn-ghost:hover { border-color: hsl(var(--foreground) / 0.6); transform: translateY(-1px); }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: ''; position: absolute; left: 0; bottom: -2px; height: 1px; width: 100%;
+    background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s ease;
+  }
+  .link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* Subtle film grain overlay */
+  .grain::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/></svg>");
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, hsl(var(--hairline) / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--hairline) / 0.5) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+
+  .aurora {
+    background: var(--gradient-aurora);
+  }
+}
+
+@layer utilities {
+  .reveal,
+  .scroll-reveal,
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible,
+  .scroll-reveal.is-visible,
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.45s; }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  .animate-pulse-ring { animation: pulse-ring 3s ease-out infinite; }
+
+  @keyframes orbit {
+    from { transform: rotate(0) translateX(var(--r)) rotate(0); }
+    to { transform: rotate(360deg) translateX(var(--r)) rotate(-360deg); }
+  }
+  .animate-orbit { animation: orbit 28s linear infinite; }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 120s linear infinite; }
+  .animate-spin-slow-reverse { animation: spin-slow 90s linear infinite reverse; }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+  /* Outcome icon animations */
+  .outcome-icon-bounce { animation: outcome-bounce 4s ease-in-out infinite; }
+  .outcome-icon-pulse { animation: outcome-pulse 3s ease-in-out infinite; }
+  .outcome-icon-spin { animation: outcome-spin 8s linear infinite; }
+  .outcome-icon-glow { animation: outcome-glow 3.5s ease-in-out infinite; }
+  .outcome-icon-rise { animation: outcome-rise 4.5s ease-in-out infinite; }
+
+  .outcome-ring { animation: outcome-ring-pulse 3s ease-out infinite; }
+  .outcome-ring-slow { animation: outcome-ring-pulse 4.5s ease-out infinite; }
+
+  @keyframes outcome-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes outcome-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  @keyframes outcome-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes outcome-glow {
+    0%, 100% { box-shadow: 0 0 30px -12px hsl(var(--primary) / 0.4); }
+    50% { box-shadow: 0 0 50px -8px hsl(var(--primary) / 0.7); }
+  }
+
+  @keyframes outcome-rise {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-4px) scale(1.04); }
+  }
+
+  @keyframes outcome-ring-pulse {
+    0% { transform: scale(0.92); opacity: 0.7; }
+    70% { transform: scale(1.35); opacity: 0; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+
+  /* World map animations */
+  @keyframes map-route-flow {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
+  }
+  .map-route-line {
+    animation: map-route-flow 4s linear infinite;
+  }
+  .map-route-line-fast {
+    animation: map-route-flow 2.5s linear infinite;
+  }
+
+  @keyframes map-marker-ring-pulse {
+    0% { transform: scale(0.85); opacity: 0.5; }
+    70% { transform: scale(1.4); opacity: 0; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+  .map-marker-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-marker-ring-pulse 3s ease-out infinite;
+  }
+  .map-marker-ring-delayed {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-marker-ring-pulse 3s ease-out infinite 1.2s;
+  }
+
+  @keyframes map-hub-breathe {
+    0%, 100% { transform: scale(0.9); opacity: 0.35; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+  }
+  .map-hub-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: map-hub-breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes map-marker-glow {
+    0%, 100% { r: 4.5; }
+    50% { r: 6; }
+  }
+  .map-marker-core-active {
+    animation: map-marker-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes map-pill-float {
+    0%, 100% { transform: translateY(0); opacity: 0.85; }
+    50% { transform: translateY(-3px); opacity: 1; }
+  }
+  .map-pill-float {
+    animation: map-pill-float 5s ease-in-out infinite;
+  }
+}

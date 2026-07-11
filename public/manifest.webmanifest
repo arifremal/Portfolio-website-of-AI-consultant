@@ -1,0 +1,23 @@
+{
+  "name": "Ali Shahroz",
+  "short_name": "Ali Shahroz",
+  "description": "Enterprise AI strategy, private AI, and intelligent operations leadership.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "lang": "en-AU",
+  "icons": [
+    {
+      "src": "/images/alishahroz-favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/alishahroz-founder-about-portrait.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
